@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ночной квест для Любимой</title>
+<title>Ночной квест для любимой</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -134,22 +134,22 @@ addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 /* ---- шаги ---- */
 const dots=()=>`<div class="dots">${[0,1,2,3,4,5].map(i=>`<i class="${i===step?'on':i<step?'done':''}"></i>`).join('')}</div>`;
 const words=t=>{let i=0;return t.split(' ').map(w=>`<span class="w" style="animation-delay:${.25+i++*.05}s">${w}</span>`).join(' ')};
-const LETTER='Я не мастер красивых слов, поэтому придумал целый квест. Знай одно: ты — лучшая причина куда-то ехать посреди ночи. Открывай дверь, я почти у цели 🤍';
+const LETTER='Любимая, может быть, я не всегда умею подобрать самые красивые слова, но я точно знаю одно: ты — моё самое тёплое чувство и самое желанное место на свете. Я хочу быть рядом, обнимать тебя и напоминать, как сильно ты мне дорога. Этот маленький квест — лишь способ сказать: я очень скучаю и уже спешу к тебе. Скоро увидимся, моя радость. ❤️';
 const steps=[
-()=>`${dots()}<div class="moon"></div><h1>Привет, <em>Анастасия</em></h1>
-<p>${words('Есть новость: кое-кто уже в пути. А пока он едет, у него для тебя маленький ночной квест. Несколько заданий, ничего сложного. Первый вопрос: ты ещё не спишь?')}</p>
+()=>`${dots()}<div class="moon"></div><h1>Привет, <em>любимая</em></h1>
+<p>${words('Есть новость: кое-кто очень скучает и уже спешит к тебе. А пока он в пути, приготовил для тебя маленький ночной квест. Несколько нежных заданий — только для самой любимой. Первый вопрос: ты ещё не спишь?')}</p>
 <div class="row" style="min-height:62px"><button id="yes">Конечно нет 🌙</button><button class="ghost" id="no">Уже сплю 😴</button></div><div class="aside" id="aside"></div>`,
-()=>`${dots()}<h1>Задание №2: допрос</h1><p>${words('Кто твой любимый ночной гость? Отвечай честно, всё записывается.')}</p>
-<div class="row col"><button class="pick">Самый лучший и обаятельный 😎</button><button class="pick">Тот, кто сейчас это прислал ❤️</button><button class="pick">Короче, жду его быстрее! 🚀</button></div><div class="aside" id="aside"></div>`,
-()=>`${dots()}<h1>Задание №3: желание</h1><p>${words('Над крышами летят звёзды. Поймай три, пока они не погасли, и загадай что-нибудь хорошее.')}</p>
+()=>`${dots()}<h1>Задание №2: допрос</h1><p>${words('Кого твоё сердце ждёт этой ночью? Отвечай честно — я всё запомню.')}</p>
+<div class="row col"><button class="pick">Тот, кто любит меня больше всех ❤️</button><button class="pick">Мой любимый человек 🥰</button><button class="pick">Того, кого хочется обнять прямо сейчас 🤗</button></div><div class="aside" id="aside"></div>`,
+()=>`${dots()}<h1>Задание №3: желание</h1><p>${words('Над ночным городом летят звёзды. Поймай три и загадай желание — пусть оно будет о нас ✨')}</p>
 <div class="score" id="score">☆ ☆ ☆</div><div class="aside" id="aside">Касайся звёзд, они быстрые ✨</div>`,
-()=>`${dots()}<h1>Задание №4: созвездие</h1><p style="margin-bottom:8px">${words('Соединяй мигающие звёзды по порядку. Посмотрим, что получится.')}</p>
+()=>`${dots()}<h1>Задание №4: созвездие</h1><p style="margin-bottom:8px">${words('Соедини звёзды по порядку. Посмотрим, какое послание приготовило для тебя ночное небо.')}</p>
 <svg id="con" viewBox="0 0 200 170"></svg><div class="aside" id="aside">Начни с нижней звезды 💫</div>`,
-()=>`${dots()}<h1>Последнее задание</h1><p style="margin-bottom:14px">${words('Зажми сердце и держи, пока оно не согреется. Отпустишь раньше — остынет.')}</p>
+()=>`${dots()}<h1>Последнее задание</h1><p style="margin-bottom:14px">${words('Зажми сердечко и держи, пока оно не наполнится теплом. Представь, что это моё сердце бьётся рядом с твоим.')}</p>
 <button class="hold" id="hold" aria-label="Зажми и держи"><span>💗</span></button><div class="aside" id="aside">Держи крепче…</div>`,
-()=>`${dots()}<div class="moon"></div><h1>Квест пройден</h1><div class="letter"><span id="ty"></span><span id="tr" style="opacity:0"></span></div>
-<div class="after" id="after"><div class="road"><b id="bar"></b><span id="car">🚗</span></div><div class="aside" id="aside" style="margin:0 0 4px">Выехал…</div>
-<div class="counter" id="counter"></div><div class="hint">коснись открытки, и звёзды разлетятся 💫</div><div class="foot">Самых сладких снов ✨</div><button class="link" id="again">Пройти заново</button></div>`
+()=>`${dots()}<div class="moon"></div><h1>Ты прошла, любимая!</h1><div class="letter"><span id="ty"></span><span id="tr" style="opacity:0"></span></div>
+<div class="after" id="after"><div class="road"><b id="bar"></b><span id="car">🚗</span></div><div class="aside" id="aside" style="margin:0 0 4px">Мчусь к тебе, любимая…</div>
+<div class="counter" id="counter"></div><div class="hint">коснись открытки, и звёзды разлетятся 💫</div><div class="foot">Крепко-крепко обнимаю, любимая ❤️</div><button class="link" id="again">Пройти заново</button></div>`
 ];
 const say=t=>{const a=document.getElementById('aside');if(a)a.textContent=t};
 function go(n){stopStars();burst(W/2,H/2,8);app.classList.remove('in');app.classList.add('out');
@@ -218,7 +218,7 @@ function finale(){const a=Array.from(LETTER),ty=document.getElementById('ty'),tr
     if(i>=a.length){clearInterval(iv);reveal()}},34)}
 function reveal(){const af=document.getElementById('after');if(!af)return;af.style.opacity=1;burst(W/2,H*.35,20);
   setTimeout(()=>{const b=document.getElementById('bar'),c=document.getElementById('car');if(b){b.style.width='92%';c.style.left='92%'}},300);
-  ['Выехал…','Уже совсем близко 🌃','Ищу, где припарковаться 🚗','Поднимаюсь по лестнице… 💫','Стою у двери 🚪'].forEach((m,i)=>setTimeout(()=>{if(step===5)say(m)},i*2300));
+  ['Мчусь к тебе, любимая…','Уже ближе к твоим объятиям 🌃','Скоро буду рядом 🚗','Иду к тебе, моя радость… 💫','Я у двери. Встречай свои объятия 🚪'].forEach((m,i)=>setTimeout(()=>{if(step===5)say(m)},i*2300));
   setTimeout(()=>{if(step===5){const w=document.getElementById('wa');w&&w.beginElement();burst(W/2,H*.8,20);chime(5)}},9800);
   document.getElementById('again').onclick=()=>{taps=0;neb.style.filter='';go(0)}}
 
